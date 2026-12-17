@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Input;
 using AreaShot.Capture;
+using AreaShot.Core.Settings;
 
 namespace AreaShot.Views;
 
@@ -42,11 +43,12 @@ public partial class CaptureResultWindow : Window
     /// <summary>［変更...］が押された。作業用フォルダの選択と、開いている画面への反映は AppHost が行う（V1.3.0）。</summary>
     public event Action<Window>? WorkFolderChangeRequested;
 
-    /// <summary>保存先の表示と「保存先に保存」のツールチップを更新する（作業用フォルダ・設定の変更時）。</summary>
+    /// <summary>保存先・ファイル名の付け方の表示と「保存先に保存」のツールチップを更新する（作業用フォルダ・設定の変更時）。</summary>
     public void ShowDestination(SaveDestination destination)
     {
         Destination.Show(destination);
         SaveButton.ToolTip = destination.SaveTooltip;
+        NamingModeText.Text = FileNamingModes.Describe(destination.Mode); // 設定画面の選択肢と同じ方式名（V1.4.1）
     }
 
     /// <summary>最下段の左のコピーボタン。マウスを離した点に合わせてダイアログを置くために使う。</summary>

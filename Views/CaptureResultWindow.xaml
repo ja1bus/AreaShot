@@ -20,7 +20,17 @@
         </Style>
     </Window.Resources>
     <DockPanel Margin="12">
-        <TextBlock x:Name="SizeText" DockPanel.Dock="Top" Margin="4,0,4,6" Foreground="#444" />
+        <!-- 上部の行: 左に画像サイズ、右端にファイル名の付け方（方式名だけ。読み取り専用。仕様書 §6・§23.3）。
+             画像サイズは Auto 列で省略しない。方式名は残りの幅に右寄せし、収まらない環境だけ「…」で省略する。 -->
+        <Grid DockPanel.Dock="Top" Margin="4,0,4,6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="SizeText" Foreground="#444" />
+            <TextBlock x:Name="NamingModeText" Grid.Column="1" Foreground="#444" Margin="12,0,0,0"
+                       HorizontalAlignment="Right" TextAlignment="Right" TextTrimming="CharacterEllipsis" />
+        </Grid>
         <!-- 6 つのボタンは同じ大きさで 2 列 × 3 段（V1.3.0）。よく使うものほど下の段に置き、マウスを離した点に重ねるコピーは最下段の左。
              画像を捨てる「もう一度」「閉じる」はコピーから離して最上段にまとめる（仕様書 §6）。 -->
         <UniformGrid DockPanel.Dock="Bottom" Columns="2" Rows="3" Margin="0,6,0,0">
